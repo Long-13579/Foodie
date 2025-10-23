@@ -1,5 +1,5 @@
 <template>
-  <footer class="bg-dark text-light pt-5 pb-4 mt-5">
+  <footer class="bg-dark text-light pt-5 pb-4">
     <div class="container text-center text-md-start">
       <div class="row text-center text-md-start">
 

@@ -12,6 +12,13 @@ const routes = [
     name: 'menu',
     component: import('@/views/Food/FoodListView.vue'),
   },
+
+  //Not Found Page
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'NotFound',
+    component: () => import('@/layout/NotFound.vue'),
+  },
 ]
 
 const router = createRouter({
