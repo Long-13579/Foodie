@@ -1,5 +1,5 @@
 <template>
   <div>
-    Food List
+    Menu
   </div>
 </template>

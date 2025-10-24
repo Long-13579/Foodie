@@ -10,7 +10,7 @@ const routes = [
   {
     path: '/menu',
     name: 'menu',
-    component: import('@/views/Food/FoodListView.vue'),
+    component: import('@/views/Food/MenuView.vue'),
   },
 
   //Not Found Page
