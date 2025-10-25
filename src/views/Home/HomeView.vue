@@ -8,7 +8,7 @@
 
     <LoaderComponent v-if="foodMenu.isLoad" />
     <div class="mb-4" v-else v-for="foods in foodMenu.foodList" :key="foods.categoryId">
-      <FoodFeature :label="foods.categoryName" :see-all-link="{ name: 'menu', query: { categoryId: foods.categoryId } }"
+      <FoodFeature :label="foods.categoryName" :see-all-link="getSeeAllLink(foods.categoryId)"
         :food-list="foods.products" />
     </div>
   </div>
@@ -41,5 +41,14 @@ const loadFood = () => {
     .finally(() => {
       foodMenu.isLoad = false
     })
+}
+
+const getSeeAllLink = (categoryId) => {
+  return {
+    name: 'menu',
+    query: {
+      categoryId,
+    }
+  }
 }
 </script>

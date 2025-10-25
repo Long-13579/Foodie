@@ -12,6 +12,11 @@ const routes = [
     name: 'menu',
     component: () => import('@/views/Food/MenuView.vue'),
   },
+  {
+    path: '/food/:foodId',
+    name: 'food-detail',
+    component: () => import('@/views/Food/FoodDetail.vue'),
+  },
 
   //Not Found Page
   {
