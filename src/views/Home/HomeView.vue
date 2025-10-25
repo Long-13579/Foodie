@@ -3,12 +3,13 @@
     <div class="text-center mb-5">
       <h1 class="display-4">Welcome to Foodie!</h1>
       <p class="lead">Delicious meals delivered right to your door.</p>
-      <a class="btn btn-primary btn-lg" href="/menu">Order Now</a>
+      <RouterLink class="btn btn-primary btn-lg" to="/menu">Order Now</RouterLink>
     </div>
 
     <LoaderComponent v-if="foodMenu.isLoad" />
     <div class="mb-4" v-else v-for="foods in foodMenu.foodList" :key="foods.categoryId">
-      <FoodFeature :label="foods.categoryName" :food-list="foods.products" />
+      <FoodFeature :label="foods.categoryName" :see-all-link="{ name: 'menu', query: { categoryId: foods.categoryId } }"
+        :food-list="foods.products" />
     </div>
   </div>
 </template>
@@ -17,6 +18,7 @@
 import { onMounted, reactive } from 'vue';
 import { getAllFood } from '@/api/food';
 import { groupProductsByCategory } from '@/utils/groupProductsByCategory';
+import { RouterLink } from 'vue-router';
 import FoodFeature from '@/components/Foods/FoodFeature.vue';
 import LoaderComponent from '@/components/Loader/LoaderComponent.vue';
 

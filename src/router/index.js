@@ -10,7 +10,7 @@ const routes = [
   {
     path: '/menu',
     name: 'menu',
-    component: import('@/views/Food/MenuView.vue'),
+    component: () => import('@/views/Food/MenuView.vue'),
   },
 
   //Not Found Page
@@ -25,6 +25,13 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
   linkActiveClass: 'active',
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition
+    } else {
+      return { top: 0 }
+    }
+  },
 })
 
 export default router
