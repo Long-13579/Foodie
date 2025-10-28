@@ -18,7 +18,7 @@
             <button class="btn btn-outline-secondary" @click="quantity++">+</button>
           </div>
 
-          <button class="btn btn-success me-2" @click="addToCart">Add to Cart</button>
+          <button class="btn btn-success me-2" @click="addToCartButton">Add to Cart</button>
           <button class="btn btn-outline-secondary" @click="goBack">Back</button>
         </div>
       </div>
@@ -29,6 +29,7 @@
 <script setup>
 import { useRoute, useRouter } from 'vue-router';
 import { getFoodDetail, getFullImageUrl } from '@/api/food';
+import { addToCart } from '@/api/cart';
 import { onMounted, reactive, ref } from 'vue';
 import { useToastStore } from '@/stores/useToastStore';
 import LoaderComponent from '@/components/Loader/LoaderComponent.vue';
@@ -76,8 +77,13 @@ const goBack = () => {
   router.back(-1)
 }
 
-const addToCart = () => {
-  showToast('Add to cart successfully', ToastType.SUCCESS, 1000)
+const addToCartButton = async () => {
+  try {
+    await addToCart(foodId, quantity.value)
+    showToast('Add to cart successfully', ToastType.SUCCESS)
+  } catch {
+    showToast('Add to cart fail!', ToastType.DANGER)
+  }
 }
 </script>
 

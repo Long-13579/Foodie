@@ -12,7 +12,7 @@
 
       <div class="d-flex justify-content-between align-items-center">
         <p class="fw-bold mb-0">{{ foodObj.price }}</p>
-        <button class="btn btn-sm btn-success" @click="addToCart">Add to Cart</button>
+        <button class="btn btn-sm btn-success" @click="addToCartButton">Add to Cart</button>
       </div>
     </div>
   </div>
@@ -22,13 +22,23 @@
 import { defineProps } from 'vue';
 import { RouterLink } from 'vue-router';
 import { getFullImageUrl } from '@/api/food';
+import { addToCart } from '@/api/cart';
+import { useToastStore } from '@/stores/useToastStore';
+import { ToastType } from '@/enums/toastType';
 
 const prop = defineProps({
   foodObj: Object
 })
 
-const addToCart = () => {
-  console.log(prop.foodObj)
+const { showToast } = useToastStore()
+
+const addToCartButton = async () => {
+  try {
+    await addToCart(prop.foodObj.id, 1)
+    showToast('Add to cart successfully', ToastType.SUCCESS)
+  } catch {
+    showToast('Add to cart fail!', ToastType.DANGER)
+  }
 }
 
 const getFoodDetailLink = () => {
