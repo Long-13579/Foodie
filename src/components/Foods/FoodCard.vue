@@ -11,7 +11,7 @@
       </h5>
 
       <div class="d-flex justify-content-between align-items-center">
-        <p class="fw-bold mb-0">{{ foodObj.price }}</p>
+        <p class="fw-bold mb-0">{{ formatCurrency(foodObj.price) }}</p>
         <button class="btn btn-sm btn-success" @click="addToCartButton">Add to Cart</button>
       </div>
     </div>
@@ -25,6 +25,7 @@ import { getFullImageUrl } from '@/api/food';
 import { addToCart } from '@/api/cart';
 import { useToastStore } from '@/stores/useToastStore';
 import { ToastType } from '@/enums/toastType';
+import { formatCurrency } from '@/utils/formatCurrency';
 
 const prop = defineProps({
   foodObj: Object

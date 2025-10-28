@@ -32,6 +32,16 @@ const routes = [
     name: 'info',
     component: () => import('@/views/Customer/InfoView.vue'),
   },
+  {
+    path: '/cart',
+    name: 'cart',
+    component: () => import('@/views/Cart/CartView.vue'),
+  },
+  {
+    path: '/checkout',
+    name: 'checkout',
+    component: () => import('@/views/Cart/CheckoutView.vue'),
+  },
 
   //Not Found Page
   {

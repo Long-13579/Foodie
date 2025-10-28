@@ -8,7 +8,7 @@
       <div class="col-md-7">
         <h2>{{ foodObj.food.name }}</h2>
         <p>{{ foodObj.food.description }}</p>
-        <p class="fw-bold fs-4 text-success">{{ foodObj.food.price }}</p>
+        <p class="fw-bold fs-4 text-success">{{ formatCurrency(foodObj.food.price) }}</p>
 
         <div class="mt-3">
           <div class="d-flex align-items-center mb-3">
@@ -34,6 +34,7 @@ import { onMounted, reactive, ref } from 'vue';
 import { useToastStore } from '@/stores/useToastStore';
 import LoaderComponent from '@/components/Loader/LoaderComponent.vue';
 import { ToastType } from '@/enums/toastType';
+import { formatCurrency } from '@/utils/formatCurrency';
 
 const route = useRoute()
 const router = useRouter()

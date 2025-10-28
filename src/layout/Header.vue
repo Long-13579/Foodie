@@ -14,6 +14,9 @@
           <li class="nav-item">
             <RouterLink class="nav-link" :to="{ name: 'menu' }">Menu</RouterLink>
           </li>
+          <li class="nav-item">
+            <RouterLink class="nav-link" :to="{ name: 'cart' }">Cart</RouterLink>
+          </li>
         </ul>
         <div class="d-flex align-items-center gap-3">
           <!-- Not logged in -->
