@@ -32,6 +32,7 @@ import { getFoodDetail, getFullImageUrl } from '@/api/food';
 import { onMounted, reactive, ref } from 'vue';
 import { useToastStore } from '@/stores/useToastStore';
 import LoaderComponent from '@/components/Loader/LoaderComponent.vue';
+import { ToastType } from '@/enums/toastType';
 
 const route = useRoute()
 const router = useRouter()
@@ -58,6 +59,7 @@ const loadFoodData = () => {
     })
     .catch((error) => {
       console.log(error)
+      showToast('Failed to load food data', ToastType.DANGER)
     })
     .finally(() => {
       foodObj.isLoad = false
@@ -75,7 +77,7 @@ const goBack = () => {
 }
 
 const addToCart = () => {
-  showToast('Add to cart successfully', 'success', 1000)
+  showToast('Add to cart successfully', ToastType.SUCCESS, 1000)
 }
 </script>
 

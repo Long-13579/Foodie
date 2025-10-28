@@ -17,6 +17,21 @@ const routes = [
     name: 'food-detail',
     component: () => import('@/views/Food/FoodDetail.vue'),
   },
+  {
+    path: '/login',
+    name: 'login',
+    component: () => import('@/views/Authentication/LoginView.vue'),
+  },
+  {
+    path: '/register',
+    name: 'register',
+    component: () => import('@/views/Authentication/RegisterView.vue'),
+  },
+  {
+    path: '/info',
+    name: 'info',
+    component: () => import('@/views/Customer/InfoView.vue'),
+  },
 
   //Not Found Page
   {

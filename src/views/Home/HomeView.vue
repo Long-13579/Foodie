@@ -19,8 +19,12 @@ import { onMounted, reactive } from 'vue';
 import { getAllFood } from '@/api/food';
 import { groupProductsByCategory } from '@/utils/groupProductsByCategory';
 import { RouterLink } from 'vue-router';
+import { useToastStore } from '@/stores/useToastStore';
+import { ToastType } from '@/enums/toastType';
 import FoodFeature from '@/components/Foods/FoodFeature.vue';
 import LoaderComponent from '@/components/Loader/LoaderComponent.vue';
+
+const { showToast } = useToastStore()
 
 const foodMenu = reactive({
   foodList: [],
@@ -37,6 +41,7 @@ const loadFood = () => {
     })
     .catch((error) => {
       console.log(error)
+      showToast('Failed to load data', ToastType.DANGER)
     })
     .finally(() => {
       foodMenu.isLoad = false

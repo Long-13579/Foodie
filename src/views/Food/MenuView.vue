@@ -29,9 +29,13 @@ import { getCategories } from '@/api/category';
 import { getFoodByCategory } from '@/api/food';
 import { onMounted, reactive } from 'vue';
 import { useRoute } from 'vue-router';
+import { useToastStore } from '@/stores/useToastStore';
 import FoodCard from '@/components/Foods/FoodCard.vue';
+import { ToastType } from '@/enums/toastType';
 
 const route = useRoute()
+
+const { showToast } = useToastStore()
 
 const categoryObj = reactive({
   categories: [],
@@ -62,6 +66,7 @@ const loadCategories = async () => {
     categoryObj.selectedCategory = categoryObj.categories[0].id
   } catch (error) {
     console.log(error)
+    showToast('Failed to load data', ToastType.DANGER)
   }
 }
 
@@ -71,6 +76,7 @@ const loadFoods = async () => {
     foodObj.foods = res.data
   } catch (error) {
     console.log(error)
+    showToast('Failed to load data', ToastType.DANGER)
   }
 }
 

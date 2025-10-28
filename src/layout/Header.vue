@@ -15,8 +15,21 @@
             <RouterLink class="nav-link" :to="{ name: 'menu' }">Menu</RouterLink>
           </li>
         </ul>
-        <div>
-          <RouterLink class="nav-link" to="#">Login</RouterLink>
+        <div class="d-flex align-items-center gap-3">
+          <!-- Not logged in -->
+          <template v-if="!isLoggedIn">
+            <RouterLink class="nav-link" :to="{ name: 'login' }">Login</RouterLink>
+            <span class="text-secondary">/</span>
+            <RouterLink class="nav-link" :to="{ name: 'register' }">Register</RouterLink>
+          </template>
+
+          <!-- Logged in -->
+          <template v-else>
+            <RouterLink class="nav-link" :to="{ name: 'info' }">
+              <span class="fw-semibold text-primary">Hello, {{ userName }}</span>
+            </RouterLink>
+            <button class="btn btn-outline-danger btn-sm" @click="logout">Logout</button>
+          </template>
         </div>
       </div>
     </div>
@@ -25,4 +38,10 @@
 
 <script setup>
 import { RouterLink } from 'vue-router';
+import { useAuthStore } from '@/stores/useAuthStore';
+import { storeToRefs } from 'pinia';
+
+const authStore = useAuthStore()
+const { isLoggedIn, userName } = storeToRefs(authStore)
+const { logout } = authStore
 </script>

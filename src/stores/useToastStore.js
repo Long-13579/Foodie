@@ -1,10 +1,11 @@
+import { ToastType } from '@/enums/toastType'
 import { defineStore } from 'pinia'
 import { reactive } from 'vue'
 
 export const useToastStore = defineStore('toast', () => {
   const toasts = reactive([])
 
-  const showToast = (message, type = 'primary', duration = 3000) => {
+  const showToast = (message, type = ToastType.PRIMARY, duration = 3000) => {
     const id = Date.now()
     toasts.push({ id, type, message })
     setTimeout(() => removeToast(id), duration)
