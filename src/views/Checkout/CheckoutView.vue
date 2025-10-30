@@ -91,10 +91,8 @@ import { getUserInfo } from '@/api/user'
 import { createOrder } from '@/api/order'
 import { useToastStore } from '@/stores/useToastStore'
 import { ToastType } from '@/enums/toastType'
-import { useRouter } from 'vue-router'
 
 const { showToast } = useToastStore()
-const router = useRouter()
 
 const user = ref({})
 const cart = ref([])
@@ -144,8 +142,9 @@ const confirmOrder = async () => {
   }
 
   try {
-    await createOrder(order)
-    router.push({ name: 'home' })
+    const res = await createOrder(order)
+    const { payUrl } = res.data
+    window.location.href = payUrl
   } catch (err) {
     console.error('Failed to confirm order', err)
     showToast('Failed to place order.', ToastType.DANGER)

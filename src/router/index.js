@@ -40,7 +40,17 @@ const routes = [
   {
     path: '/checkout',
     name: 'checkout',
-    component: () => import('@/views/Cart/CheckoutView.vue'),
+    component: () => import('@/views/Checkout/CheckoutView.vue'),
+  },
+  {
+    path: '/order',
+    name: 'order',
+    component: () => import('@/views/Order/OrderView.vue'),
+  },
+  {
+    path: '/finish-checkout',
+    name: 'finish-checkout',
+    component: () => import('@/views/Checkout/FinishCheckoutView.vue'),
   },
 
   //Not Found Page

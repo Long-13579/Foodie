@@ -14,7 +14,10 @@
           <li class="nav-item">
             <RouterLink class="nav-link" :to="{ name: 'menu' }">Menu</RouterLink>
           </li>
-          <li class="nav-item">
+          <li class="nav-item" v-if="isLoggedIn">
+            <RouterLink class="nav-link" :to="{ name: 'order' }">Order</RouterLink>
+          </li>
+          <li class="nav-item" v-if="isLoggedIn">
             <RouterLink class="nav-link" :to="{ name: 'cart' }">Cart</RouterLink>
           </li>
         </ul>
